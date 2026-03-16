@@ -1,0 +1,1244 @@
+// ─────────────────────────────────────────────
+// VARIABLES
+// ─────────────────────────────────────────────
+$green-deep:    #1a3d1f;
+$green-mid:     #2e7d32;
+$green-light:   #4caf50;
+$gold:          #c9a84c;
+$cream:         #f7f4ee;
+$card-bg:       rgba(247, 244, 238, 0.82);
+$text-dark:     #111810;
+$text-muted:    #6b7260;
+$error:         #c0392b;
+$error-bg:      #fdf0ee;
+$input-border:  #d4d0c6;
+$transition:    0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+// ─────────────────────────────────────────────
+// HOST & SCENE
+// ─────────────────────────────────────────────
+:host {
+  display: block;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.scene {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// ─────────────────────────────────────────────
+// SKY — base + time-of-day variants
+// ─────────────────────────────────────────────
+.sky {
+  position: absolute;
+  inset: 0;
+  height: 52%;
+  background: linear-gradient(to bottom, #1b3a6b 0%, #3a6fa8 35%, #87CEEB 70%, #b8dff0 100%);
+  transition: background 2s ease;
+
+  &.morning {
+    background: linear-gradient(to bottom,
+      #ff9a9e 0%, #fecfef 25%, #a18cd1 50%,
+      #87CEEB 75%, #b8e0f0 100%);
+  }
+
+  &.afternoon {
+    background: linear-gradient(to bottom,
+      #1e3a5f 0%, #4a90c2 40%,
+      #87CEEB 70%, #b8e0f0 100%);
+  }
+
+  &.evening {
+    background: linear-gradient(to bottom,
+      #2c1654 0%, #6b2c5e 15%, #d4526e 35%,
+      #f5a962 55%, #ffb347 72%, #87CEEB 88%, #b8e0f0 100%);
+  }
+
+  &.night {
+    background: linear-gradient(to bottom,
+      #060610 0%, #0d1b2a 30%,
+      #1b263b 65%, #415a77 100%);
+  }
+}
+
+// ─────────────────────────────────────────────
+// SUN
+// ─────────────────────────────────────────────
+.sun {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 38%,
+    #fffbe8 0%, #fff59d 18%, #ffeb3b 35%,
+    #ffc107 55%, #ff9800 75%, #e65100 100%);
+  box-shadow:
+    0 0 40px 12px rgba(255, 220, 50, 0.55),
+    0 0 90px 30px rgba(255, 152, 0, 0.3);
+  animation: sunPulse 4s ease-in-out infinite;
+  transition: all 2s ease;
+  z-index: 4;
+}
+
+@keyframes sunPulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.05); }
+}
+
+// ─────────────────────────────────────────────
+// MOON
+// ─────────────────────────────────────────────
+.moon {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #f5f5f5, #c8c8c8 60%, #909090);
+  box-shadow:
+    0 0 25px 6px rgba(255, 255, 255, 0.35),
+    0 0 70px 20px rgba(200, 220, 255, 0.15),
+    inset -5px -5px 15px rgba(0, 0, 0, 0.2);
+  animation: moonGlow 5s ease-in-out infinite;
+  z-index: 4;
+
+  .crater {
+    position: absolute;
+    background: rgba(140, 140, 140, 0.4);
+    border-radius: 50%;
+  }
+  .c1 { width: 14px; height: 14px; top: 18px; left: 22px; }
+  .c2 { width: 9px;  height: 9px;  top: 38px; left: 42px; }
+  .c3 { width: 7px;  height: 7px;  top: 46px; left: 18px; }
+}
+
+@keyframes moonGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 25px 6px rgba(255,255,255,0.35),
+      0 0 70px 20px rgba(200,220,255,0.15),
+      inset -5px -5px 15px rgba(0,0,0,0.2);
+  }
+  50% {
+    box-shadow:
+      0 0 35px 10px rgba(255,255,255,0.5),
+      0 0 90px 30px rgba(200,220,255,0.25),
+      inset -5px -5px 15px rgba(0,0,0,0.2);
+  }
+}
+
+// ─────────────────────────────────────────────
+// STARS
+// ─────────────────────────────────────────────
+.stars {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 52%;
+  z-index: 3;
+
+  .star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle 2s ease-in-out infinite;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.3; transform: scale(0.7); }
+}
+
+// ─────────────────────────────────────────────
+// CLOUDS
+// ─────────────────────────────────────────────
+.clouds {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 40%;
+  overflow: hidden;
+  z-index: 4;
+}
+
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 50%;
+  filter: blur(2px);
+  animation: floatCloud linear infinite;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+  }
+}
+
+// Individual cloud sizes / positions
+.c-1 {
+  width: 110px; height: 44px; top: 8%; left: -130px;
+  animation-duration: 28s;
+  &::before { width: 55px; height: 55px; top: -28px; left: 18px; }
+  &::after  { width: 44px; height: 44px; top: -18px; left: 55px; }
+}
+.c-2 {
+  width: 85px; height: 34px; top: 16%; left: -110px;
+  animation-duration: 34s; animation-delay: 6s;
+  &::before { width: 42px; height: 42px; top: -22px; left: 12px; }
+  &::after  { width: 32px; height: 32px; top: -12px; left: 42px; }
+}
+.c-3 {
+  width: 130px; height: 50px; top: 5%; left: -160px;
+  animation-duration: 40s; animation-delay: 14s;
+  &::before { width: 65px; height: 65px; top: -33px; left: 22px; }
+  &::after  { width: 50px; height: 50px; top: -22px; left: 70px; }
+}
+.c-4 {
+  width: 75px; height: 30px; top: 21%; left: -100px;
+  animation-duration: 32s; animation-delay: 9s;
+  &::before { width: 38px; height: 38px; top: -19px; left: 10px; }
+  &::after  { width: 30px; height: 30px; top: -13px; left: 38px; }
+}
+
+@keyframes floatCloud {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(100vw + 220px)); }
+}
+
+// ─────────────────────────────────────────────
+// BIRDS
+// ─────────────────────────────────────────────
+.birds {
+  position: absolute;
+  top: 22%; left: 0; right: 0;
+  height: 16%;
+  z-index: 5;
+}
+
+.bird {
+  position: absolute;
+  width: 38px; height: 22px;
+  animation: flyBird linear infinite;
+
+  &::before {
+    content: '';
+    position: absolute;
+    width: 19px; height: 14px;
+    background: #fff;
+    border-radius: 50%;
+    left: 9px; top: 4px;
+    box-shadow: inset -2px 0 #ddd;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    width: 17px; height: 9px;
+    background: #2a2a2a;
+    border-radius: 50%;
+    left: 2px; top: 6px;
+    animation: birdWing 0.2s ease-in-out infinite alternate;
+    transform-origin: right center;
+  }
+}
+
+.b1 { left: -60px; top: 10%; animation-duration: 16s; }
+.b2 { left: -60px; top: 32%; animation-duration: 20s; animation-delay: 4s;  transform: scale(0.78); }
+.b3 { left: -60px; top: 55%; animation-duration: 22s; animation-delay: 9s;  transform: scale(0.60); }
+
+@keyframes flyBird {
+  0%   { transform: translateX(0) translateY(0); }
+  50%  { transform: translateX(50vw) translateY(-12px); }
+  100% { transform: translateX(calc(100vw + 80px)) translateY(-28px); }
+}
+
+@keyframes birdWing {
+  0%   { transform: rotate(-28deg) scaleY(1); }
+  100% { transform: rotate(28deg)  scaleY(1); }
+}
+
+// ─────────────────────────────────────────────
+// PLANE
+// ─────────────────────────────────────────────
+.plane {
+  position: absolute;
+  top: 14%; left: -200px;
+  width: 155px; height: 48px;
+  animation: flyPlane 44s linear infinite;
+  z-index: 5;
+
+  .fuselage {
+    position: absolute;
+    width: 88px; height: 20px;
+    background: linear-gradient(to bottom, #f2f2f2, #d8d8d8, #b8b8b8);
+    border-radius: 50% 50% 40% 40%;
+    left: 33px; top: 14px;
+  }
+  .nose {
+    position: absolute;
+    width: 0; height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-left: 24px solid #d8d8d8;
+    left: 118px; top: 14px;
+  }
+  .wing {
+    position: absolute;
+    width: 52px; height: 6px;
+    background: linear-gradient(to bottom, #d0d0d0, #a8a8a8);
+    top: 21px; left: 43px;
+    border-radius: 2px;
+  }
+  .tail-fin {
+    position: absolute;
+    width: 14px; height: 28px;
+    background: linear-gradient(to right, #e0e0e0, #bfbfbf);
+    left: 7px; top: 0;
+    border-radius: 5px 5px 0 0;
+  }
+  .cockpit {
+    position: absolute;
+    width: 17px; height: 9px;
+    background: linear-gradient(to bottom, #87CEEB, #4a90c2);
+    border-radius: 50% 50% 40% 40%;
+    top: 12px; left: 78px;
+  }
+  .smoke {
+    position: absolute;
+    width: 11px; height: 11px;
+    background: rgba(255, 255, 255, 0.65);
+    border-radius: 50%;
+    top: 24px; left: -8px;
+    animation: smokePuff 1.4s ease-out infinite;
+    filter: blur(2px);
+
+    &:nth-child(2) { animation-delay: 0.35s; left: 2px; }
+    &:nth-child(3) { animation-delay: 0.70s; left: 12px; }
+  }
+}
+
+@keyframes flyPlane {
+  0%   { transform: translateX(0)      translateY(0)    rotate(0deg); }
+  50%  { transform: translateX(50vw)   translateY(22px) rotate(0deg); }
+  100% { transform: translateX(calc(100vw + 280px)) translateY(0) rotate(0deg); }
+}
+
+@keyframes smokePuff {
+  0%   { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+// ─────────────────────────────────────────────
+// GROUND
+// ─────────────────────────────────────────────
+.ground {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 50%;
+  background: linear-gradient(to bottom, #2d5a27 0%, #1a4a1a 100%);
+  z-index: 2;
+  transition: filter 2s ease;
+
+  &.night   { filter: brightness(0.4) saturate(0.6); }
+  &.evening { filter: brightness(0.85) sepia(0.15); }
+}
+
+// ─────────────────────────────────────────────
+// ROAD
+// ─────────────────────────────────────────────
+.road {
+  position: absolute;
+  bottom: 10%; left: 0; right: 0;
+  height: 34%;
+  background: #2e2e2e;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: #d4a017;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: #222;
+    box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.5);
+  }
+}
+
+.lane-markers {
+  position: absolute;
+  top: 50%; left: 0; right: 0;
+  height: 7px;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 55px;
+  animation: laneMove 0.9s linear infinite;
+
+  .mk {
+    width: 55px; height: 7px;
+    background: #fff;
+    border-radius: 2px;
+    opacity: 0.85;
+  }
+}
+
+@keyframes laneMove {
+  from { transform: translateX(0) translateY(-50%); }
+  to   { transform: translateX(-110px) translateY(-50%); }
+}
+
+// ─────────────────────────────────────────────
+// TREES
+// ─────────────────────────────────────────────
+.trees {
+  position: absolute;
+  bottom: 42%; left: 0; right: 0;
+  height: 30%;
+  z-index: 3;
+}
+
+.tree {
+  position: absolute;
+  bottom: 0;
+
+  .trunk {
+    width: 13px; height: 36px;
+    background: #4a3028;
+    margin: 0 auto;
+  }
+
+  .foliage {
+    width: 0; height: 0;
+    border-left:   28px solid transparent;
+    border-right:  28px solid transparent;
+    border-bottom: 72px solid #2e7d32;
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    &::before {
+      content: '';
+      position: absolute;
+      bottom: -26px; left: -22px;
+      width: 0; height: 0;
+      border-left:   22px solid transparent;
+      border-right:  22px solid transparent;
+      border-bottom: 62px solid #388e3c;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -18px;
+      width: 0; height: 0;
+      border-left:   18px solid transparent;
+      border-right:  18px solid transparent;
+      border-bottom: 52px solid #43a047;
+    }
+  }
+}
+
+.t1 { left: 4%; }
+.t2 { left: 14%; }
+.t3 { left: 23%; }
+.t4 { right: 18%; }
+.t5 { right: 9%; }
+.t6 { right: 3%; }
+
+// ─────────────────────────────────────────────
+// CARS
+// ─────────────────────────────────────────────
+.cars {
+  position: absolute;
+  bottom: 18%; left: 0; right: 0;
+  height: 22%;
+  z-index: 4;
+}
+
+.car {
+  position: absolute;
+  bottom: 0;
+  animation: driveCar linear infinite;
+
+  .body {
+    width: 98px; height: 34px;
+    border-radius: 8px 22px 6px 6px;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: -11px; left: 14px;
+      width: 44px; height: 16px;
+      background: inherit;
+      border-radius: 6px 14px 0 0;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: -7px; left: 17px;
+      width: 33px; height: 11px;
+      background: linear-gradient(to bottom, #87CEEB, #4a90c2);
+      border-radius: 4px 11px 0 0;
+    }
+  }
+
+  .wheel {
+    position: absolute;
+    width: 17px; height: 17px;
+    background: #111;
+    border-radius: 50%;
+    bottom: -8px;
+    border: 2px solid #333;
+    animation: wheelSpin 0.45s linear infinite;
+
+    &.f { left: 16px; }
+    &.b { right: 16px; }
+
+    &::before {
+      content: '';
+      position: absolute;
+      width: 7px; height: 7px;
+      background: #bbb;
+      border-radius: 50%;
+      top: 4px; left: 4px;
+    }
+  }
+
+  .light {
+    position: absolute;
+    right: -5px; top: 8px;
+    width: 9px; height: 7px;
+    background: linear-gradient(to right, #fff, #eee);
+    border-radius: 0 4px 4px 0;
+    box-shadow: 0 0 16px #fff;
+  }
+
+  .taillight {
+    position: absolute;
+    left: -4px; top: 6px;
+    width: 5px; height: 11px;
+    background: linear-gradient(to left, #f44336, #c62828);
+    border-radius: 3px 0 0 3px;
+    box-shadow: 0 0 10px #f44336;
+  }
+}
+
+// Night car lights boost
+.ground.night .car {
+  .light     { box-shadow: 0 0 32px #fff, 0 0 60px #ffff00; }
+  .taillight { box-shadow: 0 0 20px #f44336, 0 0 40px #ff0000; }
+}
+
+.car1 {
+  left: -130px;
+  animation-duration: 9s;
+  .body { background: linear-gradient(135deg, #e53935, #b71c1c); }
+}
+.car2 {
+  left: -130px;
+  animation-duration: 13s;
+  animation-delay: 3.5s;
+  bottom: 55px;
+  transform: scale(0.8);
+  .body { background: linear-gradient(135deg, #1e88e5, #1565c0); }
+}
+.car3 {
+  left: -130px;
+  animation-duration: 11s;
+  animation-delay: 7s;
+  bottom: 28px;
+  transform: scale(0.62);
+  .body { background: linear-gradient(135deg, #43a047, #1b5e20); }
+}
+
+@keyframes driveCar {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(100vw + 180px)); }
+}
+
+@keyframes wheelSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+// ─────────────────────────────────────────────
+// CARD WRAPPER
+// ─────────────────────────────────────────────
+.card-wrap {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: stretch;
+  width: min(860px, 95vw);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow:
+    0 32px 80px rgba(0, 0, 0, 0.32),
+    0 0 0 1px rgba(255, 255, 255, 0.18);
+  animation: cardReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cardReveal {
+  from { opacity: 0; transform: translateY(28px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+// ─────────────────────────────────────────────
+// BRAND PANEL (left)
+// ─────────────────────────────────────────────
+.panel-brand {
+  flex: 0 0 300px;
+  background: linear-gradient(160deg, $green-deep 0%, #0d2a10 55%, #1a3d1f 100%);
+  padding: 3rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: rgba(78, 160, 82, 0.12);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(201, 168, 76, 0.08);
+  }
+}
+
+.brand-top { position: relative; z-index: 2; }
+
+.brand-logo {
+  width: 230px; height: 60px;
+  // background: linear-gradient(135deg, $green-light, $gold);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+
+  .logo-img {
+    width: 110px;
+    height: 36px;
+    object-fit: contain;
+    border-radius: 6px;
+  }
+
+  svg {
+    width: 26px; height: 26px;
+    fill: #fff;
+  }
+}
+
+.brand-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2.1rem;
+  line-height: 1.15;
+  color: #fff;
+  margin-bottom: 1rem;
+
+  em {
+    font-style: italic;
+    color: $gold;
+    font-size: 32px;
+  }
+  .brand-qua{
+   
+    color: rgba(120, 235, 13, 0.7);
+    font-weight: 500;
+    margin-top: 0.25rem;
+  }
+}
+
+.brand-desc {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.6;
+}
+
+.brand-bottom { position: relative; z-index: 2; }
+
+.brand-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+  }
+}
+
+.feat-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: $gold;
+  flex-shrink: 0;
+}
+
+// ─────────────────────────────────────────────
+// FORM PANEL (right)
+// ─────────────────────────────────────────────
+.panel-form {
+  flex: 1;
+  background: $card-bg;
+  backdrop-filter: blur(24px) saturate(180%);
+  padding: 3rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.form-header {
+  margin-bottom: 2.25rem;
+
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.75rem;
+    color: $text-dark;
+    margin-bottom: 0.35rem;
+  }
+
+  p {
+    font-size: 0.875rem;
+    color: $text-muted;
+  }
+}
+
+.divider {
+  width: 40px; height: 3px;
+  background: linear-gradient(to right, $green-mid, $gold);
+  border-radius: 2px;
+  margin-bottom: 1.75rem;
+}
+
+// ─────────────────────────────────────────────
+// FORM
+// ─────────────────────────────────────────────
+.form-login {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+
+  label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    color: $text-muted;
+    text-transform: uppercase;
+  }
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  &:focus-within .input-icon { color: $green-mid; }
+
+  &.has-error {
+    .field-input { border-color: $error; animation: shake 0.4s ease; }
+    .input-icon  { color: $error; }
+  }
+
+  &.has-valid {
+    .field-input { border-color: $green-mid; }
+    .input-icon  { color: $green-mid; }
+  }
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  width: 18px; height: 18px;
+  color: $text-muted;
+  pointer-events: none;
+  transition: color $transition;
+  display: flex;
+  align-items: center;
+
+  svg { width: 100%; height: 100%; }
+}
+
+.field-input {
+  width: 100%;
+  padding: 0.85rem 1rem 0.85rem 2.75rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.92rem;
+  color: $text-dark;
+  background: #fff;
+  border: 1.5px solid $input-border;
+  border-radius: 10px;
+  outline: none;
+  transition: all $transition;
+  box-sizing: border-box;
+
+  &::placeholder {
+    color: $text-muted;
+    opacity: 0.65;
+  }
+
+  &:focus {
+    border-color: $green-mid;
+    box-shadow: 0 0 0 3.5px rgba(46, 125, 50, 0.14), 0 3px 10px rgba(0, 0, 0, 0.06);
+    background: #fff;
+  }
+}
+
+// ─────────────────────────────────────────────
+// INLINE FIELD ERROR
+// ─────────────────────────────────────────────
+.field-err {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.76rem;
+  color: $error;
+  background: $error-bg;
+  border: 1px solid rgba(192, 57, 43, 0.15);
+  border-radius: 7px;
+  padding: 0.45rem 0.65rem;
+  animation: fadeSlide 0.25s ease both;
+
+  svg { width: 14px; height: 14px; flex-shrink: 0; }
+}
+
+// ─────────────────────────────────────────────
+// CREDENTIALS ERROR ALERT
+// ─────────────────────────────────────────────
+.cred-err {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.83rem;
+  color: $error;
+  background: $error-bg;
+  border: 1px solid rgba(192, 57, 43, 0.2);
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  box-shadow: 0 3px 10px rgba(192, 57, 43, 0.1);
+  animation: fadeSlide 0.3s ease both;
+
+  svg { width: 18px; height: 18px; flex-shrink: 0; }
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(-5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+// ─────────────────────────────────────────────
+// SUBMIT BUTTON
+// ─────────────────────────────────────────────
+.btn-submit {
+  width: 100%;
+  padding: 0.95rem 1rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #fff;
+  background: linear-gradient(135deg, $green-deep 0%, $green-mid 60%, $green-light 100%);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  box-shadow: 0 5px 18px rgba(30, 93, 32, 0.38);
+  transition: all $transition;
+  margin-top: 0.4rem;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+    transition: left 0.55s ease;
+  }
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(30, 93, 32, 0.48);
+
+    &::after { left: 100%; }
+
+    .btn-icon { transform: translateX(4px); }
+  }
+
+  &:active:not(:disabled) { transform: translateY(0); }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    background: linear-gradient(135deg, #9ca3af, #6b7280);
+    box-shadow: none;
+  }
+
+  .btn-icon {
+    width: 18px; height: 18px;
+    transition: transform $transition;
+
+    svg { width: 100%; height: 100%; }
+  }
+}
+
+// ─────────────────────────────────────────────
+// FOOTER LINK
+// ─────────────────────────────────────────────
+.form-footer {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: 0.78rem;
+  color: $text-muted;
+
+  a {
+    color: $green-mid;
+    text-decoration: none;
+    font-weight: 500;
+
+    &:hover { text-decoration: underline; }
+  }
+}
+
+// ─────────────────────────────────────────────
+// ANIMATIONS
+// ─────────────────────────────────────────────
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60%  { transform: translateX(-5px); }
+  40%, 80%  { transform: translateX(5px); }
+}
+
+// ─────────────────────────────────────────────
+// RESPONSIVE
+// ─────────────────────────────────────────────
+@media (max-width: 720px) {
+  .card-wrap {
+    flex-direction: column;
+    width: min(440px, 95vw);
+    border-radius: 18px;
+  }
+
+  .panel-brand {
+    flex: none;
+    padding: 2rem;
+  }
+
+  .brand-features {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.2rem;
+  }
+
+  .brand-title { font-size: 1.65rem; }
+
+  .panel-form { padding: 2rem; }
+}
+
+@media (max-width: 400px) {
+  .panel-brand { padding: 1.5rem; }
+  .panel-form  { padding: 1.5rem; }
+  .brand-title { font-size: 1.4rem; }
+}
+
+// Respect reduced-motion preferences
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+// ─────────────────────────────────────────────
+// FORGOT PASSWORD MODAL
+// ─────────────────────────────────────────────
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-content {
+  background: $card-bg;
+  backdrop-filter: blur(24px) saturate(180%);
+  border-radius: 16px;
+  padding: 2rem;
+  width: 90%;
+  max-width: 400px;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $text-muted;
+  transition: all $transition;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.08);
+    color: $text-dark;
+  }
+}
+
+.modal-header {
+  margin-bottom: 1.5rem;
+  text-align: center;
+
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    color: $text-dark;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    font-size: 0.875rem;
+    color: $text-muted;
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  .modal-subheader {
+    font-size: 0.875rem;
+    color: $text-muted;
+    margin-top: 0.25rem;
+  }
+
+  .success-text {
+    color: $green-mid;
+    font-weight: 500;
+  }
+}
+
+.form-forgot-password {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.verified-message {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background: rgba(46, 125, 50, 0.1);
+  border: 1px solid rgba(46, 125, 50, 0.25);
+  border-radius: 10px;
+  color: $green-mid;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+
+  svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+}
+
+.success-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  background: rgba(46, 125, 50, 0.1);
+  border: 1px solid rgba(46, 125, 50, 0.25);
+  border-radius: 12px;
+  color: $green-mid;
+  text-align: center;
+
+  svg {
+    width: 48px;
+    height: 48px;
+  }
+
+  span {
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+}
+
+.modal-actions {
+  margin-top: 1rem;
+
+  .btn-submit {
+    width: 100%;
+  }
+}
+
+// Spinner for loading state
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// ─────────────────────────────────────────────
+// MODAL RESPONSIVE
+// ─────────────────────────────────────────────
+@media (max-width: 480px) {
+  .modal-content {
+    padding: 1.5rem;
+    width: 95%;
+    max-width: none;
+    margin: 1rem;
+  }
+
+  .modal-header {
+    margin-bottom: 1rem;
+
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 0.4rem;
+    }
+
+    p {
+      font-size: 0.8rem;
+    }
+  }
+
+  .form-forgot-password {
+    gap: 0.85rem;
+  }
+
+  .field-group {
+    label {
+      font-size: 0.72rem;
+    }
+  }
+
+  .field-input {
+    padding: 0.75rem 1rem 0.75rem 2.5rem;
+    font-size: 0.88rem;
+  }
+
+  .input-icon {
+    left: 12px;
+    width: 16px;
+    height: 16px;
+  }
+
+  .verified-message,
+  .success-message {
+    padding: 0.75rem;
+    font-size: 0.8rem;
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  .success-message svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .modal-close {
+    top: 8px;
+    right: 8px;
+    width: 28px;
+    height: 28px;
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  .btn-submit {
+    padding: 0.85rem 1rem;
+    font-size: 0.9rem;
+  }
+}

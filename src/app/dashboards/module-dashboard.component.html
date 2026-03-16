@@ -1,0 +1,179 @@
+<!-- Animated Background (Login Page Style) -->
+<div class="dashboard-background">
+  <!-- Sky -->
+  <div class="sky"></div>
+  
+  <!-- Sun -->
+  <div class="sun"></div>
+  
+  <!-- Clouds -->
+  <div class="clouds">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="cloud cloud-4"></div>
+  </div>
+  
+  <!-- Birds -->
+  <div class="birds">
+    <div class="bird bird-1">
+      <div class="beak"></div>
+      <div class="tail"></div>
+    </div>
+    <div class="bird bird-2">
+      <div class="beak"></div>
+      <div class="tail"></div>
+    </div>
+    <div class="bird bird-3">
+      <div class="beak"></div>
+      <div class="tail"></div>
+    </div>
+  </div>
+  
+  <!-- Plane -->
+  <div class="plane">
+    <div class="fuselage"></div>
+    <div class="nose"></div>
+    <div class="wing"></div>
+    <div class="tail-fin"></div>
+    <div class="tail"></div>
+    <div class="cockpit"></div>
+    <div class="windows">
+      <div class="window"></div>
+      <div class="window"></div>
+      <div class="window"></div>
+      <div class="window"></div>
+    </div>
+    <div class="engine"></div>
+    <div class="smoke"></div>
+    <div class="smoke"></div>
+    <div class="smoke"></div>
+    <div class="smoke"></div>
+  </div>
+  
+  <!-- Highway/Ground -->
+  <div class="highway">
+    <div class="trees">
+      <div class="tree tree-1">
+        <div class="trunk"></div>
+        <div class="foliage"></div>
+      </div>
+      <div class="tree tree-2">
+        <div class="trunk"></div>
+        <div class="foliage"></div>
+      </div>
+      <div class="tree tree-3">
+        <div class="trunk"></div>
+        <div class="foliage"></div>
+      </div>
+      <div class="tree tree-4">
+        <div class="trunk"></div>
+        <div class="foliage"></div>
+      </div>
+      <div class="tree tree-5">
+        <div class="trunk"></div>
+        <div class="foliage"></div>
+      </div>
+      <div class="tree tree-6">
+        <div class="trunk"></div>
+        <div class="foliage"></div>
+      </div>
+    </div>
+    <div class="road">
+      <div class="lane-markers">
+        <div class="marker"></div>
+        <div class="marker"></div>
+        <div class="marker"></div>
+        <div class="marker"></div>
+        <div class="marker"></div>
+        <div class="marker"></div>
+        <div class="marker"></div>
+        <div class="marker"></div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Cars -->
+  <div class="cars">
+    <div class="car car-1">
+      <div class="car-body">
+        <div class="grille"></div>
+        <div class="wheel front"></div>
+        <div class="wheel back"></div>
+        <div class="light"></div>
+        <div class="taillight"></div>
+        <div class="plate">ABC</div>
+      </div>
+    </div>
+    <div class="car car-2">
+      <div class="car-body">
+        <div class="grille"></div>
+        <div class="wheel front"></div>
+        <div class="wheel back"></div>
+        <div class="light"></div>
+        <div class="taillight"></div>
+        <div class="plate">XYZ</div>
+      </div>
+    </div>
+    <div class="car car-3">
+      <div class="car-body">
+        <div class="grille"></div>
+        <div class="wheel front"></div>
+        <div class="wheel back"></div>
+        <div class="light"></div>
+        <div class="taillight"></div>
+        <div class="plate">123</div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Overlay gradient for better readability -->
+  <div class="content-overlay"></div>
+</div>
+
+<!-- Header -->
+<header class="dashboard-header">
+  <div class="header-content">
+    <div class="logo-section">
+      <div class="logo-icon">
+        <!-- <i class="fas fa-th-large"></i> -->
+         <img src="/Logos/Qualixlogo.png" alt="QuaLiX Logo" class="header-logo-img">
+      </div>
+      <div class="logo-text">
+        <span>Module Dashboard</span>
+        <!-- <p class="sub-title">Select a dashboard to continue</p> -->
+      </div>
+    </div>
+    <button class="logout-btn" (click)="logout()">
+      <i class="fas fa-sign-out-alt"></i>
+      <span>Logout</span>
+    </button>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main class="main-content">
+  <div class="welcome-section">
+    <h1>Welcome Back</h1>
+    <p>Choose a dashboard to view detailed analytics and reports</p>
+  </div>
+  
+  <div class="modules-grid">
+    <a *ngFor="let module of modules; let i = index" class="module-card" [routerLink]="module.link" [style.animation-delay]="i * 100 + 'ms'">
+      <div class="card-glow"></div>
+      <div class="card-content">
+        <div class="module-icon">
+          <i [class]="module.icon"></i>
+        </div>
+        <div class="module-info">
+          <h2>{{ module.name }}</h2>
+          <p>{{ module.description }}</p>
+        </div>
+        <div class="module-arrow">
+          <i class="fas fa-arrow-right"></i>
+        </div>
+      </div>
+      <div class="card-border"></div>
+    </a>
+  </div>
+</main>

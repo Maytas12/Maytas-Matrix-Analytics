@@ -1,0 +1,860 @@
+<!-- Animated Background -->
+<div class="dashboard-background">
+  <div class="bg-gradient-orb orb-1"></div>
+  <div class="bg-gradient-orb orb-2"></div>
+  <div class="bg-gradient-orb orb-3"></div>
+  <div class="bg-grid"></div>
+</div>
+
+<!-- Header -->
+<header class="dashboard-header">
+  <div class="header-content">
+    <div class="logo-section">
+      <div class="logo-icon">
+        <!-- <i class="fas fa-chart-line"></i> -->
+<img src="/Logos/Qualixlogo.png" alt="QuaLiX Logo" class="header-logo-img" loading="lazy" width="95" height="32">
+      </div>
+      <div class="logo-text"> <span>Central Command Dashbaord</span>
+        <p class="sub-title" hidden>Real Time MLFF Operations Monitors</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="header-time">
+        <i class="fas fa-clock"></i>
+        <span>{{ currentTime }}</span>
+      </div>
+<button class="action-btn" (click)="goToMatrixDeviceHealth()" title="Matrix Device Health Dashboard" aria-label="Navigate to Matrix Device Health Dashboard">
+        <i class="fas fa-heartbeat" aria-hidden="true"></i>
+        <span>Device Health</span>
+      </button>
+      
+<button class="action-btn refresh-btn" (click)="refreshDashboard()" title="Refresh Dashboard" aria-label="Refresh dashboard data">
+        <i class="fas fa-sync-alt" aria-hidden="true"></i>
+        <span>Refresh</span>
+      </button>
+<button class="action-btn theme-toggle-btn" (click)="toggleTheme()" title="Toggle light/dark theme" aria-label="Toggle light/dark theme">
+        <i class="fas" [class.fa-moon]="!isDark" [class.fa-sun]="isDark" aria-hidden="true"></i>
+      </button>
+      <button class="action-btn logout-btn-header" (click)="logout()" title="Logout">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main class="main-content">
+
+  <!-- ================= START CARD SECTION (6 Cards in Single Row) ================= -->
+  <section class="stats-section start-card-section">
+    <div class="section-divider">
+      <span class="section-label start">SUMMARY</span>
+    </div>
+    <div class="stats-grid">
+<!-- Total Traffic -->
+      <div class="stat-card total-traffic-card" *ngIf="!isTotalTrafficLoading">
+        <div class="stat-card-inner">
+          <div class="stat-glow"></div>
+          <div class="stat-header">
+            <div class="stat-icon-wrapper">
+              <i class="fas fa-car"></i>
+            </div>
+          </div>
+          <div class="stat-value" [attr.data-count]="startCardData.totalTraffic">0</div>
+          <div class="stat-title">TOTAL TRAFFIC </div>
+        </div>
+      </div>
+      <!-- Skeleton Loader for Total Traffic -->
+      <div class="stat-card" *ngIf="isTotalTrafficLoading">
+        <div class="stat-card-inner">
+          <div class="skeleton-loader" style="height: 120px;">
+            <div class="skeleton-text" style="width: 40px; height: 40px; border-radius: 10px; margin-bottom: 12px;"></div>
+            <div class="skeleton-text" style="height: 28px; width: 80px; margin-bottom: 8px;"></div>
+            <div class="skeleton-text short"></div>
+          </div>
+        </div>
+      </div>
+
+<!-- Before Traffic -->
+      <div class="stat-card before-traffic-card" *ngIf="!isBeforeTrafficLoading">
+        <div class="stat-card-inner">
+          <div class="stat-glow"></div>
+          <div class="stat-header">
+            <div class="stat-icon-wrapper">
+              <i class="fas fa-history"></i>
+            </div>
+          </div>
+          <div class="stat-value" [attr.data-count]="startCardData.beforeTraffic">0</div>
+          <div class="stat-title">Traffic Before Audit </div>
+        </div>
+      </div>
+      <!-- Skeleton Loader for Before Traffic -->
+      <div class="stat-card skeleton-card" *ngIf="isBeforeTrafficLoading">
+        <div class="stat-card-inner">
+          <div class="skeleton-loader" style="height: 120px;">
+            <div class="skeleton-text" style="width: 40px; height: 40px; border-radius: 10px; margin-bottom: 12px;"></div>
+            <div class="skeleton-text" style="height: 28px; width: 80px; margin-bottom: 8px;"></div>
+            <div class="skeleton-text short"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- After Audit Traffic -->
+      <div class="stat-card after-traffic-card" *ngIf="!isAfterTrafficLoading">
+        <div class="stat-card-inner">
+          <div class="stat-glow"></div>
+          <div class="stat-header">
+            <div class="stat-icon-wrapper">
+              <i class="fas fa-check-double"></i>
+            </div>
+          </div>
+          <div class="stat-value" [attr.data-count]="startCardData.afterAuditTraffic">0</div>
+          <div class="stat-title">Traffic After Audit </div>
+        </div>
+      </div>
+      <!-- Skeleton Loader for After Traffic -->
+      <div class="stat-card skeleton-card" *ngIf="isAfterTrafficLoading">
+        <div class="stat-card-inner">
+          <div class="skeleton-loader" style="height: 120px;">
+            <div class="skeleton-text" style="width: 40px; height: 40px; border-radius: 10px; margin-bottom: 12px;"></div>
+            <div class="skeleton-text" style="height: 28px; width: 80px; margin-bottom: 8px;"></div>
+            <div class="skeleton-text short"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Revenue Collection -->
+      <div class="stat-card revenue-card" *ngIf="!isRevenueLoading" [hidden]="isRevenueHidden">
+        <div class="stat-card-inner">
+          <div class="stat-glow"></div>
+          <div class="stat-header">
+            <div class="stat-icon-wrapper">
+              <i class="fas fa-rupee-sign"></i>
+            </div>
+            <div class="stat-target" hidden>
+              <span class="target-label">Target</span>
+              <span class="target-value">₹ {{ startCardData.revenue }}L</span>
+            </div>
+          </div>
+          <div class="stat-value" [attr.data-count]="startCardData.revenue" data-prefix="₹ " data-suffix=" ">₹ 0 L</div>
+          <div class="stat-title">REVENUE COLLECTION</div>
+          <div class="revenue-bar" hidden>
+            <div class="revenue-bar-fill" style="width: 85%"></div>
+          </div>
+        </div>
+      </div>
+      <!-- Skeleton Loader for Revenue -->
+      <div class="stat-card skeleton-card" *ngIf="isRevenueLoading" [hidden]="isRevenueHidden">
+        <div class="stat-card-inner">
+          <div class="skeleton-loader" style="height: 120px;">
+            <div class="skeleton-text" style="width: 40px; height: 40px; border-radius: 10px; margin-bottom: 12px;"></div>
+            <div class="skeleton-text" style="height: 28px; width: 80px; margin-bottom: 8px;"></div>
+            <div class="skeleton-text short"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clean Transactions -->
+      <div class="stat-card clean-transactions-card" *ngIf="!isCleanTransactionsLoading">
+        <div class="stat-card-inner">
+          <div class="stat-glow"></div>
+          <div class="stat-header">
+            <div class="stat-icon-wrapper">
+              <i class="fas fa-check-circle"></i>
+            </div>
+          </div>
+          <div class="stat-value" [attr.data-count]="startCardData.cleanTransactions" data-suffix="%">0%</div>
+          <div class="stat-title">CLEAN TRANSACTIONS</div>
+        </div>
+      </div>
+      <!-- Skeleton Loader for Clean Transactions -->
+      <div class="stat-card skeleton-card" *ngIf="isCleanTransactionsLoading">
+        <div class="stat-card-inner">
+          <div class="skeleton-loader" style="height: 120px;">
+            <div class="skeleton-text" style="width: 40px; height: 40px; border-radius: 10px; margin-bottom: 12px;"></div>
+            <div class="skeleton-text" style="height: 28px; width: 80px; margin-bottom: 8px;"></div>
+            <div class="skeleton-text short"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Alerts -->
+      <div class="stat-card active-alerts-card" *ngIf="!isActiveAlertsLoading">
+        <div class="stat-card-inner">
+          <div class="stat-glow"></div>
+          <div class="stat-header">
+            <div class="stat-icon-wrapper">
+              <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <div class="pulse-dot"></div>
+          </div>
+          <div class="stat-value alert-value" [attr.data-count]="startCardData.activeAlerts">0</div>
+          <div class="stat-title">ACTIVE ALERTS</div>
+          <button class="view-issues-btn" id="criticalIssuesLink">
+            <i class="fas fa-external-link-alt"></i>
+            <span>View Critical Issues</span>
+          </button>
+        </div>
+      </div>
+      <!-- Skeleton Loader for Active Alerts -->
+      <div class="stat-card skeleton-card" *ngIf="isActiveAlertsLoading">
+        <div class="stat-card-inner">
+          <div class="skeleton-loader" style="height: 120px;">
+            <div class="skeleton-text" style="width: 40px; height: 40px; border-radius: 10px; margin-bottom: 12px;"></div>
+            <div class="skeleton-text" style="height: 28px; width: 80px; margin-bottom: 8px;"></div>
+            <div class="skeleton-text short"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row m-1 g-4 audit-section"> 
+     
+        <div class="section-header">
+          <div class="section-title-wrapper">
+           <i class="fa-solid fa-money-bill-transfer"></i>
+            <h3>Operations & Transaction Monitoring</h3>
+          </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="dashboard-card glass-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <i class="fas fa-chart-bar"></i>
+                  <div>
+                    <h4>Traffic Count by Device</h4>
+                    <p>Vehicle detection across sensors</p>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="chart-wrapper">
+                  <div id="trafficCountChart"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="dashboard-card glass-card">
+              <div class="card-header">
+               <div class="card-title-group">
+               <i class="fa fa-university"></i>
+               <div>
+              <h4>Bank Upload Transaction Status</h4>
+              <p>Overview of processed and pending bank transactions</p>
+              </div>
+              </div>
+              </div>
+              <div class="card-body">
+                <div class="chart-wrapper">
+                  <div id="bankuploadtransactionChart"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+    
+    </div>
+  </section>
+
+  <!-- ================= SPLIT DASHBOARD LAYOUT ================= -->
+  <div class="split-dashboard">
+    
+    <!-- ================= BEFORE AUDIT SECTION ================= -->
+    <div class="audit-section">
+      <div class="section-divider">
+        <span class="section-label before">Before Audit</span>
+      </div>
+
+      <!-- System Health Section - Before Audit -->
+      <section class="dashboard-section" hidden>
+        <div class="section-header">
+          <div class="section-title-wrapper">
+            <i class="fas fa-heartbeat"></i>
+            <h3>System Health & Synchronization</h3>
+          </div>
+          <div class="section-status healthy" hidden>
+            <span class="status-dot"></span>
+            All Systems Operational
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <div class="dashboard-card glass-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <i class="fas fa-cubes"></i>
+                  <div>
+                    <h4>Gantry Device Status</h4>
+                    <p>Real-time connectivity across all gantries</p>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="device-list">
+                  <div *ngFor="let device of beforeAuditData.gantryDevices" class="device-item">
+                    <div class="device-info">
+                      <i [class]="device.icon"></i>
+                      <span class="device-name">{{ device.name }}</span>
+                    </div>
+                    <div class="device-stats">
+                      <span class="online-count">{{ device.online }} Online</span>
+                      <span class="offline-count" *ngIf="device.offline > 0">{{ device.offline }} Offline</span>
+                    </div>
+                    <div class="device-progress">
+                      <div class="progress-bar">
+                        <div class="progress-fill" [class]="getGantryDeviceStatusClass(device)" [attr.data-width]="getGantryDeviceProgress(device)"></div>
+                      </div>
+                      <span class="progress-percent">{{ getGantryDeviceProgress(device) }}%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="dashboard-card glass-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <i class="fas fa-chart-line"></i>
+                  <div>
+                    <h4>LPU Data Sync Latency</h4>
+                    <p>Data transmission lag from Edge LPUs to Central Server</p>
+                  </div>
+                </div>
+                <span class="time-badge">Last 60 Mins</span>
+              </div>
+              <div class="card-body">
+                <div class="chart-wrapper">
+                  <div id="lpuLatencyChart"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sensor Fusion Section - Before Audit -->
+      <section class="dashboard-section">
+        <div class="section-header">
+          <div class="section-title-wrapper">
+            <i class="fas fa-satellite-dish"></i>
+            <h3>Sensor Fusion & Quality</h3>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- <div class="col-lg-6">
+            <div class="dashboard-card glass-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <i class="fas fa-chart-bar"></i>
+                  <div>
+                    <h4>Traffic Count by Device</h4>
+                    <p>Vehicle detection across sensors</p>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="chart-wrapper">
+                  <div id="trafficCountChart"></div>
+                </div>
+              </div>
+            </div>
+          </div> -->
+          <div class="col-lg-12">
+            <div class="dashboard-card glass-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <i class="fas fa-chart-pie"></i>
+                  <div>
+                    <h4>Plate Matching Efficiency</h4>
+                    <p>ANPR image correlation rate</p>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="chart-wrapper">
+                  <div id="plateMatchChart"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-12">
+            <div class="dashboard-card glass-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <i class="fas fa-check-circle"></i>
+                  <div>
+                    <h4>Clean Transaction Status</h4>
+                    <p>FASTag validation breakdown</p>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="chart-wrapper">
+                  <div id="transactionChart"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+         <!-- <div class="col-lg-6">
+            <div class="dashboard-card glass-card">
+              <div class="card-header">
+               <div class="card-title-group">
+               <i class="fa fa-university"></i>
+               <div>
+              <h4>Bank Upload Transaction Status</h4>
+              <p>Overview of processed and pending bank transactions</p>
+              </div>
+              </div>
+              </div>
+              <div class="card-body">
+                <div class="chart-wrapper">
+                  <div id="bankuploadtransactionChart"></div>
+                </div>
+              </div>
+            </div>
+          </div> -->
+        </div>
+      </section>
+
+      <!-- Revenue Section - Before Audit -->
+      <section class="dashboard-section">
+        <div class="section-header">
+          <div class="section-title-wrapper">
+            <i class="fas fa-rupee-sign"></i>
+            <h3>Revenue & Classification</h3>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-6" [hidden]="isRevenueHidden">
+            <div class="dashboard-card glass-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <i class="fas fa-coins"></i>
+                  <div>
+                    <h4>Revenue by Class</h4>
+                    <p>Revenue distribution across vehicle classes</p>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="chart-wrapper">
+                  <div id="revenueChart"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div [class.col-lg-12]="isRevenueHidden" [class.col-lg-6]="!isRevenueHidden">
+            <div class="dashboard-card glass-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <i class="fas fa-car"></i>
+                  <div>
+                    <h4>Volume by Class</h4>
+                    <p>Traffic volume distribution</p>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="chart-wrapper">
+                  <div id="volumeChart"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Temporal Analysis - Before Audit -->
+      <section class="dashboard-section">
+        <div class="section-header">
+          <div class="section-title-wrapper">
+            <i class="fas fa-clock"></i>
+            <h3>Temporal Traffic Analysis</h3>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-12">
+            <div class="dashboard-card glass-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <i class="fas fa-chart-area"></i>
+                  <div>
+                    <h4>Hourly Traffic Trend</h4>
+                    <p>Traffic and revenue throughout the day</p>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="chart-wrapper">
+                  <div id="hourlyTrendChart"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-12" hidden>
+            <div class="dashboard-card glass-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <i class="fas fa-th"></i>
+                  <div>
+                    <h4>Peak Hours</h4>
+                    <p>Traffic intensity by time period</p>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="chart-wrapper">
+                  <div id="heatmapChart"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= AFTER AUDIT SECTION ================= -->
+    <div class="audit-section">
+      <div class="section-divider">
+        <span class="section-label after">After Audit</span>
+      </div>
+
+      <!-- System Health Section - After Audit -->
+      <section class="dashboard-section" hidden>
+        <div class="section-header">
+          <div class="section-title-wrapper">
+            <i class="fas fa-heartbeat"></i>
+            <h3>System Health & Synchronization</h3>
+          </div>
+          <div class="section-status healthy" hidden>
+            <span class="status-dot"></span>
+            All Systems Operational
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <div class="dashboard-card glass-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <i class="fas fa-cubes"></i>
+                  <div>
+                    <h4>Gantry Device Status</h4>
+                    <p>Real-time connectivity across all gantries</p>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="device-list">
+                  <div *ngFor="let device of afterAuditData.gantryDevices" class="device-item">
+                    <div class="device-info">
+                      <i [class]="device.icon"></i>
+                      <span class="device-name">{{ device.name }}</span>
+                    </div>
+                    <div class="device-stats">
+                      <span class="online-count">{{ device.online }} Online</span>
+                      <span class="offline-count" *ngIf="device.offline > 0">{{ device.offline }} Offline</span>
+                    </div>
+                    <div class="device-progress">
+                      <div class="progress-bar">
+                        <div class="progress-fill" [class]="getGantryDeviceStatusClass(device)" [attr.data-width]="getGantryDeviceProgress(device)"></div>
+                      </div>
+                      <span class="progress-percent">{{ getGantryDeviceProgress(device) }}%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="dashboard-card glass-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <i class="fas fa-chart-line"></i>
+                  <div>
+                    <h4>LPU Data Sync Latency</h4>
+                    <p>Data transmission lag from Edge LPUs to Central Server</p>
+                  </div>
+                </div>
+                <span class="time-badge">Last 60 Mins</span>
+              </div>
+              <div class="card-body">
+                <div class="chart-wrapper">
+                  <div id="lpuLatencyChartAfter"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sensor Fusion Section - After Audit -->
+      <section class="dashboard-section">
+        <div class="section-header">
+          <div class="section-title-wrapper">
+            <i class="fas fa-satellite-dish"></i>
+            <h3>Sensor Fusion & Quality</h3>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-6" hidden>
+            <div class="dashboard-card glass-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <i class="fas fa-chart-bar"></i>
+                  <div>
+                    <h4>Traffic Count by Device</h4>
+                    <p>Vehicle detection across sensors</p>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="chart-wrapper">
+                  <div id="trafficCountChartAfter"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-12">
+            <div class="dashboard-card glass-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <i class="fas fa-chart-pie"></i>
+                  <div>
+                    <h4>Plate Matching Efficiency</h4>
+                    <p>ANPR image correlation rate</p>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="chart-wrapper">
+                  <div id="plateMatchChartAfter"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-12">
+            <div class="dashboard-card glass-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <i class="fas fa-check-circle"></i>
+                  <div>
+                    <h4>Clean Transaction Status</h4>
+                    <p>FASTag validation breakdown</p>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="chart-wrapper">
+                  <div id="transactionChartAfter"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6" hidden>
+            <div class="dashboard-card glass-card">
+              <div class="card-header">
+               <div class="card-title-group">
+               <i class="fa fa-university"></i>
+               <div>
+              <h4>Bank Upload Transaction Status</h4>
+              <p>Overview of processed and pending bank transactions</p>
+              </div>
+              </div>
+              </div>
+              <div class="card-body">
+                <div class="chart-wrapper">
+                  <div id="bankuploadtransactionChartAfter"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Revenue Section - After Audit -->
+      <section class="dashboard-section">
+        <div class="section-header">
+          <div class="section-title-wrapper">
+            <i class="fas fa-rupee-sign"></i>
+            <h3>Revenue & Classification</h3>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-6" [hidden]="isRevenueHidden">
+            <div class="dashboard-card glass-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <i class="fas fa-coins"></i>
+                  <div>
+                    <h4>Revenue by Class</h4>
+                    <p>Revenue distribution across vehicle classes</p>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="chart-wrapper">
+                  <div id="revenueChartAfter"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div [class.col-lg-12]="isRevenueHidden" [class.col-lg-6]="!isRevenueHidden">
+            <div class="dashboard-card glass-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <i class="fas fa-car"></i>
+                  <div>
+                    <h4>Volume by Class</h4>
+                    <p>Traffic volume distribution</p>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="chart-wrapper">
+                  <div id="volumeChartAfter"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Temporal Analysis - After Audit -->
+      <section class="dashboard-section">
+        <div class="section-header">
+          <div class="section-title-wrapper">
+            <i class="fas fa-clock"></i>
+            <h3>Temporal Traffic Analysis</h3>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-12">
+            <div class="dashboard-card glass-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <i class="fas fa-chart-area"></i>
+                  <div>
+                    <h4>Hourly Traffic Trend</h4>
+                    <p>Traffic and revenue throughout the day</p>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="chart-wrapper">
+                  <div id="hourlyTrendChartAfter"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-12" hidden>
+            <div class="dashboard-card glass-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <i class="fas fa-th"></i>
+                  <div>
+                    <h4>Peak Hours</h4>
+                    <p>Traffic intensity by time period</p>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="chart-wrapper">
+                  <div id="heatmapChartAfter"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+</main>
+
+<!-- Critical Issues Popup -->
+<div id="criticalPopup" class="glass-overlay">
+  <div class="glass-popup">
+    <button class="popup-close" id="closePopup">&times;</button>
+    <div class="popup-header">
+      <i class="fas fa-exclamation-triangle"></i>
+      <h3>Active Alerts</h3>
+    </div>
+    <div class="popup-content">
+      <table class="alert-table">
+        <thead>
+          <tr>
+            <th>Sr. No.</th>
+            <th>Hardware Down ID</th>
+            <th>Description</th>
+            <th>Down Time</th>
+          </tr>
+        </thead>
+<tbody>
+          <!-- Skeleton Loader Rows -->
+          <ng-container *ngIf="isCriticalAlertsLoading">
+            <tr *ngFor="let i of [1,2,3,4,5]">
+              <td><div class="skeleton-text" style="height: 16px; width: 30px;"></div></td>
+              <td><div class="skeleton-text" style="height: 16px; width: 100px;"></div></td>
+              <td><div class="skeleton-text" style="height: 16px; width: 150px;"></div></td>
+              <td><div class="skeleton-text" style="height: 16px; width: 120px;"></div></td>
+            </tr>
+          </ng-container>
+          <!-- Actual Data Rows -->
+          <ng-container *ngIf="!isCriticalAlertsLoading">
+            <tr *ngFor="let alert of paginatedAlertsData">
+              <td>{{ alert.srNo }}</td>
+              <td>{{ alert.laneHDwnID }}</td>
+              <td>{{ alert.description }}</td>
+              <td>{{ formatDownTime(alert.downTime) }}</td>
+            </tr>
+          </ng-container>
+          <tr *ngIf="!isCriticalAlertsLoading && activeAlertsData.length === 0">
+            <td colspan="4" style="text-align: center; padding: 20px;">No active alerts</td>
+          </tr>
+        </tbody>
+      </table>
+      <!-- Pagination Controls -->
+      <div class="pagination-wrapper" *ngIf="activeAlertsData.length > itemsPerPage">
+        <div class="pagination-info">
+          {{ getShowingRange() }}
+        </div>
+        <div class="pagination-controls">
+          <button class="pagination-btn" 
+                  [disabled]="currentPage === 1" 
+                  (click)="prevPage()">
+            <i class="fas fa-chevron-left"></i> Previous
+          </button>
+          <div class="pagination-pages">
+            <button *ngFor="let page of getVisiblePages()" 
+                    class="pagination-page-btn" 
+                    [class.active]="page === currentPage"
+                    (click)="goToPage(page)">
+              {{ page }}
+            </button>
+          </div>
+          <button class="pagination-btn" 
+                  [disabled]="currentPage === getTotalPages()" 
+                  (click)="nextPage()">
+            Next <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="popup-footer">
+      <button class="popup-btn" id="closeBtn">Close</button>
+    </div>
+  </div>
+</div>
+
